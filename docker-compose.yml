@@ -1,0 +1,26 @@
+services:
+  remux:
+    image: ghcr.io/lostb1t/remux:latest # or nightly
+    container_name: remux
+    ports:
+      - "3000:3000"
+    environment:
+      - ANALYTICS_ENABLED=false
+    volumes:
+      - ./remux/data:/data
+    restart: unless-stopped
+
+  aiostreams:
+    image: ghcr.io/viren070/aiostreams:latest
+    container_name: aiostreams
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+    ports:
+      - "3001:3000" # Maps host port 3001 to AIOStreams' internal port 3000
+    env_file:
+      - .env
+    volumes:
+      - ./aio-streams/data:/app/data # Separate folder so files don't collide with Remux
+    restart: unless-stopped
+

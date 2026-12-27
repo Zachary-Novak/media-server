@@ -1,0 +1,3 @@
+http://onlyzacks.local {
+    reverse_proxy localhost:3000
+}

@@ -1,0 +1,16 @@
+run:
+	@if [ -f .env ] && awk -F= '$$1=="SECRET_KEY" && $$2!="" && $$2!="<SECRET_KEY_HERE>" { found=1 } END { exit !found }' .env; then \
+		echo ".env with valid SECRET_KEY found."; \
+	else \
+		echo "Generating SECRET_KEY..."; \
+		SECRET_KEY=$$(openssl rand -hex 32); \
+		sed "s|<SECRET_KEY_HERE>|$$SECRET_KEY|g" example.env > .env; \
+		echo ".env created."; \
+	fi
+	@if ! brew list caddy &>/dev/null; then \
+		echo "Caddy not found. Installing..."; \
+		brew install caddy; \
+	else \
+		echo "Caddy is already installed."; \
+	fi
+	docker-compose up -d

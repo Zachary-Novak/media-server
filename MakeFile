@@ -7,4 +7,4 @@ run:
 		sed "s|<SECRET_KEY_HERE>|$$SECRET_KEY|g" example.env > .env; \
 		echo ".env created."; \
 	fi
-	docker-compose up
+	docker compose up

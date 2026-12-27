@@ -1,2 +1,4 @@
 remux/*
 aio-streams/*
+caddy-data/*
+.env

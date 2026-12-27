@@ -1,7 +1,6 @@
 services:
   remux:
-    image: ghcr.io/lostb1t/remux:latest # or nightly
-    stop_grace_period: 2s
+    image: ghcr.io/lostb1t/remux:latest
     container_name: remux
     ports:
       - "3000:3000"
@@ -17,10 +16,19 @@ services:
     dns:
       - 1.1.1.1
       - 8.8.8.8
-    # ports:
-    #   - "3001:3000" # Maps host port 3001 to AIOStreams' internal port 3000
     env_file:
       - .env
     volumes:
-      - ./aio-streams/data:/app/data # Separate folder so files don't collide with Remux
+      - ./aio-streams/data:/app/data
     restart: unless-stopped
+
+  caddy:
+    image: caddy:2
+    container_name: caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./caddy-data:/data
+      - ./caddy-config:/config

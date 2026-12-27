@@ -7,10 +7,4 @@ run:
 		sed "s|<SECRET_KEY_HERE>|$$SECRET_KEY|g" example.env > .env; \
 		echo ".env created."; \
 	fi
-	@if ! brew list caddy &>/dev/null; then \
-		echo "Caddy not found. Installing..."; \
-		brew install caddy; \
-	else \
-		echo "Caddy is already installed."; \
-	fi
-	docker-compose up -d
+	docker-compose up
